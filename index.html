@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Dice</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #202020; }
+    #ui {
+    position: absolute;
+    bottom: 30px;   /* spostato in basso */
+    right: 30px;    /* spostato a destra */
+    z-index: 10;
+    font-size: 20px;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+    #rollButton {
+    padding: 18px 32px;          /* più grande */
+    font-size: 22px;             /* testo più grande */
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(180deg, yellow, black); /* effetto 3D */
+    box-shadow: 0 6px 0 #888;    /* ombra 3D */
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+/* effetto pressione */
+    #rollButton:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #666;
+}
+        
+    </style>
+</head>
+<body>
+
+<div id="ui">
+    <button id="rollButton">Throw the dice</button>
+    <span id="result">Score: </span>
+</div>
+
+<!-- Three.js classico -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<!-- Prima carichiamo diceFaces.js -->
+<script src="diceFaces.js"></script>
+
+<!-- Poi il programma principale -->
+<script src="dice.js"></script>
+
+</body>
+</html>
